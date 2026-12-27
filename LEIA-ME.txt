@@ -1,0 +1,17 @@
+# Você no Controle — projeto Android
+
+Projeto inicial preparado para compilar um APK de teste pelo GitHub Actions, sem computador.
+
+## Arquivos
+- `www/`: aplicativo web inicial (fundo branco, identidade vermelha).
+- `package.json`: dependências Capacitor.
+- `capacitor.config.json`: identificação do app.
+
+## Compilação
+O workflow será criado diretamente no GitHub em `.github/workflows/android.yml`.
+Ele instalará dependências, criará o projeto Android com Capacitor, compilará um APK debug e publicará o APK como artefato do GitHub Actions.
+
+## Limitações desta versão
+- APK de teste (debug), não é release assinado para Play Store.
+- Corridas e despesas são cadastradas manualmente; integração automática com Uber depende de aprovação e credenciais oficiais.
+- Dados salvos localmente no navegador/WebView do aparelho; ainda não há sincronização em nuvem ou conta de usuário.

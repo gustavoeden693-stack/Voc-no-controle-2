@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#e00000">
+<title>Você no Controle</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#ffffff;--card:#fff;--ink:#202020;--muted:#666666;--green:#e00000;--line:#f0dada}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:#ffffff;color:#e00000;padding:22px 18px 26px;border-radius:0 0 22px 22px}
+header .brand{font-size:13px;letter-spacing:1.5px;font-weight:800;color:#e00000}
+header h1{font-size:25px;margin:8px 0 3px}header p{margin:0;color:#555555;font-size:13px}
+main{max-width:720px;margin:auto;padding:14px 14px 90px}
+.hero{background:#e00000;color:white;padding:18px;border-radius:18px;margin-top:-12px;box-shadow:0 8px 24px #e0000020}
+.hero small{color:#c9e7d4}.hero strong{display:block;font-size:32px;margin:5px 0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.card small,.muted{color:var(--muted)}.metric{font-size:21px;font-weight:750;margin-top:5px}
+section{margin-top:18px}h2{font-size:17px;margin:0 0 10px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+button{border:0;border-radius:12px;background:var(--green);color:white;padding:13px 12px;font-weight:700;font-size:14px;cursor:pointer}
+button.secondary{background:#ffe8e8;color:#c90000}
+form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;color:var(--ink)}
+.full{grid-column:1/-1}
+.list{display:grid;gap:8px}.item{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);padding:11px 12px;border-radius:12px}
+.item b{display:block}.item small{color:var(--muted)}
+.del{background:#fbe9e8;color:#9a3029;padding:8px 10px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;gap:25px;padding:10px;z-index:3}
+nav a{color:#41614f;text-decoration:none;font-size:12px;font-weight:650}
+.note{font-size:12px;color:var(--muted);line-height:1.45}
+@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="brand">VOCÊ NO CONTROLE</div><h1>Painel do motorista</h1><p>Seus ganhos, despesas e lucro em um só lugar.</p></header>
+<main>
+<div class="hero"><small>Lucro líquido registrado hoje</small><strong id="todayProfit">R$ 0,00</strong><small id="todaySummary">Registre corridas e despesas para começar.</small></div>
+<div class="stats">
+ <div class="card"><small>Ganhos hoje</small><div class="metric" id="todayIncome">R$ 0,00</div></div>
+ <div class="card"><small>Despesas hoje</small><div class="metric" id="todayExpense">R$ 0,00</div></div>
+ <div class="card"><small>Distância hoje</small><div class="metric" id="todayKm">0 km</div></div>
+ <div class="card"><small>Lucro por km</small><div class="metric" id="perKm">R$ 0,00</div></div>
+</div>
+<section id="corridas"><h2>Registrar corrida</h2><div class="card"><form id="tripForm">
+<div><label>Valor recebido (R$)</label><input required name="amount" type="number" min="0" step=".01" placeholder="Ex.: 28,50"></div>
+<div><label>Distância (km)</label><input required name="km" type="number" min="0" step=".1" placeholder="Ex.: 12,5"></div>
+<div><label>Data</label><input name="date" type="date" required></div>
+<div><label>Plataforma</label><select name="platform"><option>Uber</option><option>99</option><option>Outra</option></select></div>
+<button class="full">Salvar corrida</button></form></div></section>
+<section id="despesas"><h2>Registrar despesa</h2><div class="card"><form id="expenseForm">
+<div><label>Valor (R$)</label><input required name="amount" type="number" min="0" step=".01" placeholder="Ex.: 80,00"></div>
+<div><label>Categoria</label><select name="category"><option>Combustível</option><option>Alimentação</option><option>Aluguel/diária</option><option>Parcela do carro</option><option>Manutenção</option><option>Outros</option></select></div>
+<div><label>Data</label><input name="date" type="date" required></div>
+<div><label>Observação</label><input name="note" placeholder="Opcional"></div>
+<button class="full">Salvar despesa</button></form></div></section>
+<section id="carro"><h2>Controle do carro</h2><div class="card"><form id="carForm">
+<div><label>Parcela mensal (R$)</label><input name="installment" type="number" min="0" step=".01" placeholder="Ex.: 2374"></div>
+<div><label>Diária/aluguel (R$)</label><input name="daily" type="number" min="0" step=".01" placeholder="Ex.: 80"></div>
+<button class="full">Salvar valores do veículo</button></form><p class="note" id="carInfo">Informe os valores para acompanhar seus custos fixos. Eles não são lançados automaticamente nas despesas para evitar duplicidade.</p></div></section>
+<section><h2>Movimentações recentes</h2><div id="entries" class="list"><p class="muted">Nenhuma movimentação registrada.</p></div></section>
+<section><h2>Resumo do mês</h2><div class="card"><div class="stats" style="margin:0"><div><small>Ganhos</small><div class="metric" id="monthIncome">R$ 0,00</div></div><div><small>Despesas</small><div class="metric" id="monthExpense">R$ 0,00</div></div></div><p class="note">O resumo considera os lançamentos registrados neste aparelho. Faça backup dos dados antes de trocar ou limpar o navegador.</p></div></section>
+<p class="note">Versão inicial de demonstração. A conexão automática com a Uber ainda depende de acesso oficial aprovado pela Uber; esta versão registra os dados manualmente e não solicita sua senha.</p>
+</main>
+<nav><a href="#corridas">Corridas</a><a href="#despesas">Despesas</a><a href="#carro">Carro</a></nav>
+<script>
+const key='voceNoControle_v1';
+let db=JSON.parse(localStorage.getItem(key)||'{"trips":[],"expenses":[],"car":{}}');
+const money=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const today=()=>new Date().toISOString().slice(0,10);
+document.querySelectorAll('input[type=date]').forEach(x=>x.value=today());
+function save(){localStorage.setItem(key,JSON.stringify(db));render()}
+function totals(date){let t=db.trips.filter(x=>x.date===date),e=db.expenses.filter(x=>x.date===date);return {inc:t.reduce((a,x)=>a+x.amount,0),exp:e.reduce((a,x)=>a+x.amount,0),km:t.reduce((a,x)=>a+x.km,0)}}
+function render(){
+ const d=totals(today()),profit=d.inc-d.exp;
+ todayProfit.textContent=money(profit);todayIncome.textContent=money(d.inc);todayExpense.textContent=money(d.exp);todayKm.textContent=d.km.toLocaleString('pt-BR')+' km';perKm.textContent=money(d.km?profit/d.km:0);
+ todaySummary.textContent=`${db.trips.filter(x=>x.date===today()).length} corrida(s) registrada(s)`;
+ const ym=today().slice(0,7),mt=db.trips.filter(x=>x.date.startsWith(ym)).reduce((a,x)=>a+x.amount,0),me=db.expenses.filter(x=>x.date.startsWith(ym)).reduce((a,x)=>a+x.amount,0);
+ monthIncome.textContent=money(mt);monthExpense.textContent=money(me);
+ carInfo.textContent=`Parcela mensal: ${money(db.car.installment)} • Diária/aluguel: ${money(db.car.daily)}. Valores informativos, não descontados automaticamente.`;
+ let all=[...db.trips.map(x=>({...x,type:'Corrida',desc:x.platform,sign:'+'})),...db.expenses.map(x=>({...x,type:'Despesa',desc:x.category+(x.note?' • '+x.note:''),sign:'−'}))].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,12);
+ entries.innerHTML=all.length?all.map(x=>`<div class="item"><div><b>${x.type} • ${x.desc}</b><small>${x.date}${x.km?` • ${x.km} km`:''}</small></div><div style="text-align:right"><b>${x.sign} ${money(x.amount)}</b><button class="del" onclick="removeEntry('${x.type}',${x.id})">Excluir</button></div></div>`).join(''):'<p class="muted">Nenhuma movimentação registrada.</p>';
+}
+tripForm.addEventListener('submit',e=>{e.preventDefault();let f=new FormData(e.target);db.trips.push({id:Date.now(),amount:+f.get('amount'),km:+f.get('km'),date:f.get('date'),platform:f.get('platform')});e.target.reset();e.target.date.value=today();save()});
+expenseForm.addEventListener('submit',e=>{e.preventDefault();let f=new FormData(e.target);db.expenses.push({id:Date.now(),amount:+f.get('amount'),date:f.get('date'),category:f.get('category'),note:f.get('note')});e.target.reset();e.target.date.value=today();save()});
+carForm.addEventListener('submit',e=>{e.preventDefault();let f=new FormData(e.target);db.car={installment:+f.get('installment')||0,daily:+f.get('daily')||0};save()});
+function removeEntry(type,id){if(!confirm('Excluir este lançamento?'))return;if(type==='Corrida')db.trips=db.trips.filter(x=>x.id!==id);else db.expenses=db.expenses.filter(x=>x.id!==id);save()}
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
+</script>
+</body></html>
